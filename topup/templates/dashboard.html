@@ -1,0 +1,22 @@
+<h1>📊 Top-Up Analytics Dashboard</h1>
+
+<h2>🔝 Top 5 Most Purchased Products</h2>
+<ul>
+  {% for product in top_products %}
+    <li>{{ product.name }} ({{ product.purchase_count }} purchases)</li>
+  {% empty %}
+    <li>No purchases yet.</li>
+  {% endfor %}
+</ul>
+
+<h2>📅 Daily Revenue (Last 7 Days)</h2>
+<ul>
+  {% for entry in daily_revenue %}
+    <li>{{ entry.day }} - ₹{{ entry.total }}</li>
+  {% empty %}
+    <li>No revenue data available.</li>
+  {% endfor %}
+</ul>
+
+<h2>❌ Failed Payment Count (This Month)</h2>
+<p>{{ failed_count }}</p>
